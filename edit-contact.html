@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="getContact()">
+    
+    <div id="avatarImage"></div>
+
+    <form id="editForm">
+        <label for="firstname">First Name</label>
+        <input type="text" name="firstname" id="firstname" readonly>
+        <br>
+        <br>
+        <label for="lastname">Last Name</label>
+        <input type="text" name="lastname" id="lastname" readonly>
+        <br>
+        <br>
+        <label for="mobile">Mobile</label>
+        <input type="text" name="mobile" id="mobile" readonly>
+        <br>
+        <br>
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" readonly>
+        <br>
+        <br>
+        <label for="avatar" id="avatarLabel" style="display: none;">Change profile picture</label>
+        <input type="file" name="avatar" id="avatar" hidden>
+        <br>
+        <br>
+        <button type="submit" id="submitEditForm" hidden>Submit</button>
+    </form>
+    <br>
+    <button id="homeLink" type="button">Home</button>
+    <button id="editContact" type="button">Edit</button>
+    <button id="deleteContact" type="button">Delete</button>
+
+    <script src="config.js"></script>
+    <script>
+        document.getElementById("submitEditForm").addEventListener('click', submitEditForm);
+        document.getElementById("homeLink").addEventListener('click', homeLink);
+        document.getElementById("editContact").addEventListener('click', editContact);
+        document.getElementById("deleteContact").addEventListener('click', deleteContact);
+
+        function displayOutput(data)
+        {
+            avatarImg = `
+                <img src= "${rootPath}controller/uploads/${data[0].avatar}"/>
+            `
+            document.getElementById("avatarImage").innerHTML = avatarImg;
+            document.getElementById("firstname").value = data[0].firstname;
+            document.getElementById("lastname").value = data[0].lastname;
+            document.getElementById("mobile").value = data[0].mobile;
+            document.getElementById("email").value = data[0].email;
+        }
+
+        function editContact()
+        {
+            document.getElementById("firstname").readOnly = false;            
+            document.getElementById("lastname").readOnly = false;
+            document.getElementById("mobile").readOnly = false;
+            document.getElementById("email").readOnly = false;
+            document.getElementById("avatarLabel").style.display = "";
+            document.getElementById("avatar").hidden = false;
+            document.getElementById("submitEditForm").hidden = false;
+        }
+    </script>
+
+</body>
+</html>
